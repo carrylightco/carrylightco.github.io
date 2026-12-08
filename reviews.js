@@ -6,7 +6,6 @@
 
   const items = {};
   D.products.forEach(p => { items[p.id] = { name: shortName(p.name), href: `index.html#product/${p.id}` }; });
-  D.bundles.forEach(b => { items[b.id] = { name: b.name, href: "index.html#kits" }; });
 
   // ?preview shows obviously fake placeholder cards so the layout can be judged before real reviews exist.
   // placeholder preview only works on this computer, never on the public site
@@ -22,7 +21,7 @@
     date: new Date(Date.now() - daysAgo * 864e5).toISOString().slice(0, 10)
   });
   const reviews = preview
-    ? [placeholder("packing-cubes", 5, 2, true), placeholder("wash-bag", 4, 5, false), placeholder("pack-light-kit", 5, 9, true),
+    ? [placeholder("packing-cubes", 5, 2, true), placeholder("dopp-kit", 4, 5, false), placeholder("tech-pouch", 5, 9, true),
        placeholder("silicone-bottles", 3, 12, true, false), placeholder("door-lock", 5, 20, false), placeholder("packing-cubes", 2, 31, true)]
     : (window.REVIEWS || []).filter(r => items[r.productId] && r.rating >= 1 && r.rating <= 5 && r.body);
   if (preview) $("#previewBanner").hidden = false;
@@ -84,7 +83,7 @@
         <div class="rv-empty">
           <p class="rv-empty-title">Be one of the first to review us</p>
           <p>We've only just opened, so there's nothing here yet. Once your order arrives we'll email you a link to say what you think.</p>
-          <a class="btn btn-primary" href="index.html#kits">Shop the kits</a>
+          <a class="btn btn-primary" href="index.html#shop">Shop all gear</a>
         </div>`;
       return;
     }

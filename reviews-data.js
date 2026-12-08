@@ -5,9 +5,8 @@
 // and Meta can reject ads or restrict the account for it.
 //
 // One object per review. Fields:
-//   productId  one of: packing-cubes, wash-bag, door-lock, money-belt, silicone-bottles, tech-pouch,
-//              dopp-kit, luggage-scale, cup-holder, add-a-bag-strap, clothesline,
-//              or a kit: pack-light-kit, safe-traveler-kit, carry-on-kit, organized-traveler-kit
+//   productId  one of: packing-cubes, dopp-kit, door-lock, tech-pouch, silicone-bottles,
+//              laundry-bag, luggage-scale, cup-holder, add-a-bag-strap, clothesline
 //   rating     whole number 1-5
 //   title      short headline in the customer's words (optional)
 //   body       the review text, unedited apart from removing personal details

@@ -4,34 +4,32 @@ window.STORE_DATA = {
     "name": "Carry Light Co.",
     "tagline": "Travel gear that fixes the annoying parts of every trip.",
     "heroHeadline": "Pack lighter. Travel easier.",
-    "heroSub": "Fewer fees, fewer leaks, fewer things to juggle - small upgrades that make every trip smoother."
+    "heroSub": "Small, specific fixes for the parts of a trip that go wrong."
   },
   "products": [
     {
       "id": "packing-cubes",
-      "name": "Compression Packing Cubes (6-Piece)",
-      "price": 24.99,
+      "name": "Packing Cubes Set",
+      "price": 26.99,
       "problem": "A suitcase that won't close and clothes you can't find.",
       "bullets": [
-        "Compression zipper squeezes clothes flatter",
-        "6 sizes to sort shirts, pants, underwear and shoes",
-        "Water-resistant fabric",
+        "Zip cubes in large, medium and small",
+        "Flat pouches and a shoe bag for the odd bits",
+        "Mesh tops, so you can see what's inside",
         "Fits carry-on and checked bags"
-      ],
-      "badge": "Best seller"
+      ]
     },
     {
-      "id": "wash-bag",
-      "name": "Travel Hand-Wash Laundry Bag",
-      "price": 29.99,
-      "problem": "Running out of clean clothes or paying hotel laundry prices.",
+      "id": "dopp-kit",
+      "name": "Hanging Toiletry Bag",
+      "price": 27.99,
+      "problem": "Toiletries rolling around a tiny hotel sink.",
       "bullets": [
-        "Add water and soap, seal, scrub for a few minutes",
-        "Built-in washboard texture inside",
-        "Folds to pocket size",
-        "Pack half the clothes for the same trip"
-      ],
-      "badge": "Pack half"
+        "Hook hangs it on a door, rail or towel bar",
+        "Mesh and clear pockets, so everything is in sight",
+        "Water-resistant fabric that wipes clean",
+        "Folds to about 24 × 15 × 10 cm"
+      ]
     },
     {
       "id": "door-lock",
@@ -39,165 +37,111 @@ window.STORE_DATA = {
       "price": 17.99,
       "problem": "Feeling uneasy in hotels and short-term rentals.",
       "bullets": [
-        "Adds an extra layer of security to inward-opening doors",
-        "Installs in seconds, no tools, no damage",
-        "Fits in a pocket with its pouch",
-        "Remove it before leaving the room in an emergency"
-      ],
-      "badge": "Peace of mind"
-    },
-    {
-      "id": "money-belt",
-      "name": "Hidden RFID Money Belt",
-      "price": 17.99,
-      "problem": "Pickpockets in crowded airports and tourist spots.",
-      "bullets": [
-        "Slim pouch worn under your shirt",
-        "Holds passport, cards and cash",
-        "Breathable mesh back",
-        "RFID-blocking lining (test claims on your sample before advertising)"
-      ],
-      "badge": "Travel abroad"
-    },
-    {
-      "id": "silicone-bottles",
-      "name": "Leakproof Silicone Travel Bottles (4-Pack + Clear Bag)",
-      "price": 14.99,
-      "problem": "Shampoo leaking all over your bag.",
-      "bullets": [
-        "Squeezable silicone with leak-resistant caps",
-        "Sized for 3.4 oz / 100 ml carry-on liquid rules",
-        "Clear bag for security checks",
-        "Test-fill and turn upside down before your trip"
-      ],
-      "badge": "Carry-on ready"
+        "Slots into the door frame on doors that open inward",
+        "Stainless steel, no tools or drilling",
+        "Pocket size, about 8 × 3 cm",
+        "Comes off in seconds from the inside"
+      ]
     },
     {
       "id": "tech-pouch",
       "name": "Travel Tech Organizer Pouch",
       "price": 19.99,
-      "problem": "Digging through a tangle of cables for your charger.",
+      "problem": "Cables, chargers and earbuds in one tangle.",
       "bullets": [
-        "Elastic loops and mesh pockets for every cable",
-        "Fits chargers, earbuds, power bank and adapters",
-        "Slim enough for a backpack sleeve",
-        "Water-resistant shell"
-      ],
-      "badge": "Organized"
+        "Elastic loops and mesh pockets hold each cable",
+        "Two layers: cables on one side, chargers on the other",
+        "Padded case with a carry handle",
+        "Water-resistant fabric"
+      ]
     },
     {
-      "id": "dopp-kit",
-      "name": "Hanging Toiletry Bag",
-      "price": 24.99,
-      "problem": "Toiletries spread over a tiny hotel counter.",
+      "id": "silicone-bottles",
+      "name": "Silicone Travel Bottles (4-Pack)",
+      "price": 16.99,
+      "problem": "Shampoo leaking all over your bag.",
       "bullets": [
-        "Hang it on any hook or towel bar",
-        "Separate zones for liquids and tools",
-        "Water-resistant, wipe-clean lining",
-        "Fits a full routine for a week away"
-      ],
-      "badge": "One hook"
+        "Four 60 ml (2 oz) squeeze bottles",
+        "Each one is under the 3.4 oz carry-on limit",
+        "Soft silicone with a flip-top cap",
+        "Wide mouth for easy refills"
+      ]
+    },
+    {
+      "id": "laundry-bag",
+      "name": "Waterproof Travel Laundry Bag",
+      "price": 16.99,
+      "problem": "Worn clothes mixed in with clean ones.",
+      "bullets": [
+        "Keeps dirty or damp clothes away from clean ones",
+        "Water-resistant fabric with a zip top",
+        "Strap to hang it on a hook or rail",
+        "About 38 × 48 cm, folds flat"
+      ]
     },
     {
       "id": "luggage-scale",
       "name": "Digital Luggage Scale",
-      "price": 9.49,
-      "problem": "Surprise overweight bag fees at check-in.",
+      "price": 9.99,
+      "problem": "Surprise overweight bag fees at the counter.",
       "bullets": [
-        "Weigh your bag at home in seconds",
-        "Up to 110 lb / 50 kg",
-        "Backlit display",
-        "Pocket size"
+        "Weighs bags up to 40 kg (88 lb)",
+        "Reads in 100 g steps on an LCD screen",
+        "Woven strap loops through any handle",
+        "Fits in a pocket"
       ],
-      "badge": "Add-on",
       "bundleOnly": true
     },
     {
       "id": "cup-holder",
       "name": "Luggage Handle Cup Holder",
-      "price": 12.99,
-      "problem": "Juggling coffee, phone and a rolling bag through the airport.",
+      "price": 14.99,
+      "problem": "Juggling coffee and a suitcase through the airport.",
       "bullets": [
-        "Slides over any rolling suitcase handle",
-        "Holds a coffee plus your phone",
-        "Folds flat when not in use",
-        "Hands-free through the terminal"
+        "Holds two drinks on your suitcase handle",
+        "Fits most rolling-suitcase handles",
+        "Folds flat when you don't need it",
+        "Oxford cloth, about 16 × 8 × 11.5 cm"
       ],
-      "badge": "Add-on",
       "bundleOnly": true
     },
     {
       "id": "add-a-bag-strap",
       "name": "Add-a-Bag Luggage Strap",
-      "price": 9.99,
-      "problem": "Your backpack or jacket sliding off the rolling bag.",
+      "price": 11.99,
+      "problem": "A second bag that keeps sliding off your suitcase.",
       "bullets": [
-        "Clips a personal item or jacket onto your suitcase",
-        "Adjustable nylon strap",
-        "Weighs almost nothing",
-        "Fits most rolling bags"
+        "Holds a jacket or second bag on your suitcase handle",
+        "Adjustable nylon strap with a quick-release buckle",
+        "About 27 cm long",
+        "Light enough to leave on the handle"
       ],
-      "badge": "Add-on",
       "bundleOnly": true
     },
     {
       "id": "clothesline",
-      "name": "Travel Clothesline with Clips",
-      "price": 8.99,
+      "name": "Retractable Travel Clothesline (10 m)",
+      "price": 11.99,
       "problem": "Nowhere to dry clothes in a hotel room.",
       "bullets": [
-        "Elastic line with built-in clips",
-        "Hooks or suction cups, no tools",
-        "Pairs with the hand-wash bag",
-        "Packs into a small pouch"
+        "Pulls out to 10 m (32 ft) and winds back in",
+        "Clips at both ends for a rail, door or tree",
+        "Nylon line stays tight under wet clothes",
+        "Palm-size case"
       ],
-      "badge": "Add-on",
       "bundleOnly": true
     }
   ],
-  "bundles": [
-    {
-      "id": "pack-light-kit",
-      "name": "Pack Light Kit",
-      "productIds": [
-        "packing-cubes",
-        "wash-bag",
-        "clothesline"
-      ],
-      "price": 54.99,
-      "blurb": "Pack half the clothes, wash on the go, dry anywhere. Our best-value kit."
-    },
-    {
-      "id": "safe-traveler-kit",
-      "name": "Safe Traveler Kit",
-      "productIds": [
-        "door-lock",
-        "money-belt"
-      ],
-      "price": 31.99,
-      "blurb": "Extra security for your room and your passport."
-    },
-    {
-      "id": "carry-on-kit",
-      "name": "Carry-On Kit",
-      "productIds": [
-        "silicone-bottles",
-        "luggage-scale",
-        "cup-holder"
-      ],
-      "price": 32.99,
-      "blurb": "No leaks, no overweight fees, no juggling coffee."
-    },
-    {
-      "id": "organized-traveler-kit",
-      "name": "Organized Traveler Kit",
-      "productIds": [
-        "dopp-kit",
-        "tech-pouch",
-        "add-a-bag-strap"
-      ],
-      "price": 47.99,
-      "blurb": "Toiletries, tech and bags - everything in its place."
-    }
-  ]
+  "pairs": {
+    "packing-cubes": "laundry-bag",
+    "dopp-kit": "silicone-bottles",
+    "door-lock": "luggage-scale",
+    "tech-pouch": "cup-holder",
+    "silicone-bottles": "dopp-kit",
+    "laundry-bag": "clothesline",
+    "luggage-scale": "add-a-bag-strap",
+    "cup-holder": "add-a-bag-strap",
+    "add-a-bag-strap": "cup-holder",
+    "clothesline": "laundry-bag"
+  }
 };
