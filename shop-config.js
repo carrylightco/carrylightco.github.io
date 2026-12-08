@@ -10,7 +10,7 @@
 // Until shopifyDomain AND every variant in the bag are filled in, the checkout button stays switched off.
 window.SHOP_CONFIG = {
   shopifyDomain: "5mruzp-s7.myshopify.com",
-  metaPixelId: "1948522159861246",
+  metaPixelId: "1195508896467608",
   variants: {
     "packing-cubes": "58524512977079",
     "dopp-kit": "58524511928503",
