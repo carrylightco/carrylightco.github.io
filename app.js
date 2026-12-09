@@ -342,7 +342,8 @@
   const onScroll = () => {
     top.classList.toggle("is-scrolled", scrollY > 8);
     // the plane only flies over the opening screen
-    document.body.classList.toggle("past-hero", scrollY > hero.offsetHeight * 0.6);
+    const past = scrollY > hero.offsetHeight * 0.6;
+    document.body.classList.toggle("past-hero", past);
   };
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();

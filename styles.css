@@ -804,3 +804,28 @@ dialog[open]::backdrop { opacity: 1; }
 .checklist-band .wrap { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .checklist-band h2 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; max-width: 22ch; }
 .checklist-band p { color: var(--slate); max-width: 52ch; }
+
+/* ---------- Performance: still sky + no live glass blur ----------
+   The sky used to be an animated SVG with blurred clouds behind the whole page, and every card
+   re-blurred it live (backdrop-filter). That redrew the full screen each frame and made scrolling
+   laggy. The clouds are now one pre-rendered image and the cards use a matching soft white. */
+.sky { background: #dbe8f8 url("img/sky.webp") center top / cover no-repeat; }
+.card, .kit, .kit.featured, .picker-stage, .story-media, .hero-stage, .rv-card, .rv-empty, .rv-summary {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  background: rgba(255, 255, 255, .8) !important;
+}
+
+/* Plane: an HTML layer moved with a CSS transform, so the graphics card animates it on its own
+   (the old SVG animateMotion repainted on the main thread every frame). Same route: enters right,
+   climbs gently, exits top-left, every 34s. */
+.plane-fly { position: absolute; left: 0; top: 0; width: 31vw; transform-origin: 95% 50%; will-change: transform;
+  animation: planeFly 34s linear infinite; transition: opacity .8s var(--ease); }
+.plane-fly svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes planeFly {
+  0%   { transform: translate(105vw, 33vh) rotate(188deg); }
+  50%  { transform: translate(38vw, 20vh) rotate(185deg); }
+  100% { transform: translate(-40vw, 9vh) rotate(184deg); }
+}
+body.past-hero .plane-fly { opacity: 0; animation-play-state: paused; }
+@media (max-width: 860px) { .plane-fly { display: none; } }
+@media (prefers-reduced-motion: reduce) { .plane-fly { display: none; } }
