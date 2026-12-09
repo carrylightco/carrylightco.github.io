@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261209a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,8 +161,10 @@
         <h2 id="shopTitle">Everything we sell</h2>
         <div class="filters" role="group" aria-label="Filter products">
           <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" data-filter="main" aria-pressed="false">Main gear</button>
-          <button class="chip" data-filter="addon" aria-pressed="false">Small add-ons</button>
+          <button class="chip" data-filter="carry-on" aria-pressed="false">Carry-on only</button>
+          <button class="chip" data-filter="hotel" aria-pressed="false">Hotel stays</button>
+          <button class="chip" data-filter="airport" aria-pressed="false">Airport day</button>
+          <button class="chip" data-filter="addon" aria-pressed="false">Under $15</button>
         </div>
       </div>
       <div class="grid" id="productGrid"></div>
@@ -221,6 +223,16 @@
   </section>
 
   <!-- Closing CTA -->
+  <section class="section checklist-band" aria-labelledby="clTitle">
+    <div class="wrap">
+      <div>
+        <h2 id="clTitle">The carry-on packing checklist</h2>
+        <p>Everything we pack for a week with one bag, in order. Free to read and print, no signup needed.</p>
+      </div>
+      <a class="btn btn-quiet" href="checklist.html">Open the checklist</a>
+    </div>
+  </section>
+
   <section class="closer">
     <div class="wrap closer-in">
       <h2>Your next trip starts with a lighter bag.</h2>
@@ -239,6 +251,7 @@
       <a href="#fixes">Fixes</a>
       <a href="#shop">Shop all</a>
       <a href="reviews.html">Reviews</a>
+      <a href="checklist.html">Packing checklist</a>
       <a href="#questions">Questions</a>
     </nav>
     <p class="fine">&copy; <span id="year"></span> Carry Light Co. Prices in USD.</p>
@@ -266,9 +279,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="shop-config.js?v=20261208b"></script>
-<script src="data.js?v=20261208b"></script>
-<script src="reviews-data.js?v=20261208b"></script>
-<script src="app.js?v=20261208b"></script>
+<script src="shop-config.js?v=20261209a"></script>
+<script src="data.js?v=20261209a"></script>
+<script src="reviews-data.js?v=20261209a"></script>
+<script src="app.js?v=20261209a"></script>
 </body>
 </html>

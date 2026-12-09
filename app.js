@@ -84,7 +84,12 @@
     const upsell = s
       ? `<div class="upsell"><span>Goes well with it: the ${shortName(s).toLowerCase()}, ${money(s.price)}.</span><button data-add="${s.id}">Add</button></div>`
       : "";
-    foot.innerHTML = `${upsell}
+    const goal = D.freeShippingAt || 35, left = goal - total();
+    const ship = `<div class="ship-bar${left <= 0 ? " is-done" : ""}">
+        <p>${left > 0 ? `You're <strong>${money(left)}</strong> away from free shipping.` : "Your order ships free."}</p>
+        <div class="ship-track" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${Math.min(goal, total()).toFixed(2)}"><span style="width:${Math.min(100, total() / goal * 100).toFixed(1)}%"></span></div>
+      </div>`;
+    foot.innerHTML = `${ship}${upsell}
       <div class="sum"><span>Subtotal</span><span class="num">${money(total())}</span></div>
       <p class="note">Shipping and tax are worked out at checkout.</p>
       ${checkoutUrl() ? `<a class="btn btn-primary" id="checkoutBtn" href="${checkoutUrl()}">Check out securely</a>` : `<button class="btn" disabled>Checkout opens at launch</button>`}`;
@@ -193,7 +198,8 @@
   /* ---------------- Product grid ---------------- */
   $("#productGrid").innerHTML = D.products.map(p => {
     const item = P[p.id];
-    return `<article class="card" data-kind="${p.bundleOnly ? "addon" : "main"}">
+    const trips = Object.keys(D.trips || {}).filter(t => D.trips[t].includes(p.id));
+    return `<article class="card" data-kind="${p.price < 15 ? "addon" : "main"}" data-trips="${trips.join(" ")}">
       <button class="card-media" data-open="${p.id}" aria-label="View ${shortName(p)}">
         <img src="${item.images[0]}"${cls(item.images[0])} alt="" loading="lazy" width="600" height="600">
         ${p.bundleOnly ? '<span class="pill">Add-on</span>' : ""}
@@ -212,19 +218,32 @@
   $$(".chip").forEach(chip => chip.addEventListener("click", () => {
     const f = chip.dataset.filter;
     $$(".chip").forEach(c => { const on = c === chip; c.classList.toggle("is-on", on); c.setAttribute("aria-pressed", on); });
-    $$("#productGrid .card").forEach(card => { card.hidden = f !== "all" && card.dataset.kind !== f; });
+    $$("#productGrid .card").forEach(card => {
+      card.hidden = !(f === "all" || card.dataset.kind === f || card.dataset.trips.split(" ").includes(f));
+    });
   }));
 
   /* ---------------- Product dialog ---------------- */
   const pdp = $("#pdp");
+  // Short silent demo loop (cut from our AI-generated ad footage), labelled as such; photos show the real product.
+  const videoTag = (src, p) => `<figure class="pdp-video">
+      <video src="${src}.mp4" poster="${src}.jpg" muted loop playsinline preload="metadata" ${reduceMotion ? "controls" : "autoplay"} aria-label="${shortName(p)} in use"></video>
+      <figcaption>Demo clip, AI-generated. The photos show the actual product.</figcaption>
+    </figure>`;
   function openProduct(id) {
     const p = P[id];
     const pair = pairOf(id);
+    const vid = `media/demo/${id}`;
+    const related = [...new Set(Object.values(D.trips || {}).filter(list => list.includes(id)).flat())]
+      .filter(x => x !== id && x !== (pair && pair.id)).slice(0, 3).map(x => P[x]);
     $("#pdpBody").innerHTML = `
       <div class="pdp-gallery">
-        <div class="pdp-main"><img id="pdpImg" src="${p.images[0]}"${cls(p.images[0])} alt="${shortName(p)}"></div>
-        ${p.images.length > 1 ? `<div class="thumbs" role="group" aria-label="Product photos">${p.images.map((src, i) =>
-          `<button data-thumb="${src}" aria-label="Photo ${i + 1}" aria-current="${i === 0}"><img src="${src}"${cls(src)} alt=""></button>`).join("")}</div>` : ""}
+        <div class="pdp-main" id="pdpMain">${videoTag(vid, p)}</div>
+        <div class="thumbs" role="group" aria-label="Product video and photos">
+          <button data-video="${vid}" aria-label="Video of it in use" aria-current="true"><img src="${vid}.jpg" alt=""><span class="play" aria-hidden="true"></span></button>
+          ${p.images.map((src, i) =>
+          `<button data-thumb="${src}" aria-label="Photo ${i + 1}" aria-current="false"><img src="${src}"${cls(src)} alt=""></button>`).join("")}
+        </div>
       </div>
       <div class="pdp-info">
         <button class="icon-btn" data-close aria-label="Close">${closeIcon}</button>
@@ -239,18 +258,31 @@
         })()}
         <ul>${p.bullets.map(b => `<li>${check}<span>${b}</span></li>`).join("")}</ul>
         <button class="btn btn-primary" data-add="${id}">Add to bag</button>
+        <ul class="pdp-trust" aria-label="Shipping and returns">
+          <li>Free US shipping over $${D.freeShippingAt || 35}, otherwise $4.99</li>
+          <li>Arrives in 8&ndash;18 business days, with tracking</li>
+          <li>30-day returns. <a href="https://${(window.SHOP_CONFIG || {}).shopifyDomain}/policies/refund-policy" target="_blank" rel="noopener">Read the policy</a></li>
+          <li>Secure checkout by Shopify</li>
+        </ul>
         ${pair ? `<div class="pdp-kit">
           <strong>Goes well with it</strong>
           <p>${pair.name}: ${pair.problem.charAt(0).toLowerCase() + pair.problem.slice(1)}</p>
           <div class="kit-row"><div class="kit-price"><span class="price">${money(pair.price)}</span></div>
           <button class="btn btn-quiet" data-add="${pair.id}">Add to bag</button></div>
         </div>` : ""}
+        ${related.length ? `<div class="pdp-more">
+          <strong>Also for this kind of trip</strong>
+          <div class="more-row">${related.map(r => `<button class="more-card" data-open="${r.id}">
+            <img src="${r.images[0]}" alt="" loading="lazy"><span>${shortName(r)}</span><span class="price">${money(r.price)}</span></button>`).join("")}</div>
+        </div>` : ""}
       </div>`;
     if (!pdp.open) pdp.showModal();
+    requestAnimationFrame(() => { const info = $(".pdp-info", pdp); if (info) info.scrollTop = 0; $("#pdpBody").scrollTop = 0; });
     window.track && window.track("ViewContent", { content_ids: [id], content_type: "product", value: p.price, currency: "USD" });
     if (location.hash !== "#product/" + id) history.replaceState(null, "", "#product/" + id);
   }
   pdp.addEventListener("close", () => {
+    $$("video", pdp).forEach(v => v.pause());
     if (location.hash.startsWith("#product/")) history.replaceState(null, "", location.pathname + location.search);
   });
   const fromHash = () => {
@@ -276,7 +308,7 @@
 
   document.addEventListener("click", e => {
     if (e.target.closest("#checkoutBtn")) window.track && window.track("InitiateCheckout", { value: total(), currency: "USD", num_items: count() });
-    const t = e.target.closest("[data-add],[data-open],[data-close],[data-qty],[data-thumb]");
+    const t = e.target.closest("[data-add],[data-open],[data-close],[data-qty],[data-thumb],[data-video]");
     if (!t) return;
     if (t.dataset.add) {
       add(t.dataset.add);
@@ -293,7 +325,11 @@
       const l = bag.find(x => x.id === t.dataset.qty);
       setQty(t.dataset.qty, l.qty + +t.dataset.d);
     } else if (t.dataset.thumb) {
-      const im = $("#pdpImg"); im.src = t.dataset.thumb; im.className = (cls(t.dataset.thumb).match(/"(.*)"/) || [, ""])[1];
+      $("#pdpMain").innerHTML = `<img id="pdpImg" src="${t.dataset.thumb}" class="full" alt="${$("#pdpTitle").textContent}">`;
+      $$(".thumbs button").forEach(b => b.setAttribute("aria-current", b === t));
+    } else if (t.dataset.video) {
+      const id = t.dataset.video.split("/").pop();
+      $("#pdpMain").innerHTML = videoTag(t.dataset.video, P[id]);
       $$(".thumbs button").forEach(b => b.setAttribute("aria-current", b === t));
     }
   });

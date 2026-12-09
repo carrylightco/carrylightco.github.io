@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry-on packing checklist | Carry Light Co.</title>
+<meta name="description" content="A free, printable carry-on packing checklist for a one-week trip with one bag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261209a">
+</head>
+<body class="page-reviews page-checklist">
+<a class="skip" href="#main">Skip to content</a>
+    <!-- Decorative sky: cool gradient, drifting clouds, one plane with a contrail -->
+<div class="sky" aria-hidden="true">
+  <svg class="sky-svg" id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <linearGradient id="skyFill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#bcd3f0"/>
+        <stop offset=".45" stop-color="#dbe8f8"/>
+        <stop offset=".8" stop-color="#f3f7fc"/>
+        <stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <radialGradient id="skySun" cx="82%" cy="8%" r="45%">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="cloudBlur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="cloudBlurFar" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+      <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".95"/>
+      </linearGradient>
+      <g id="cloudA"><ellipse cx="0" cy="0" rx="150" ry="34"/><ellipse cx="-50" cy="-24" rx="70" ry="40"/><ellipse cx="40" cy="-30" rx="80" ry="48"/><ellipse cx="110" cy="-6" rx="60" ry="30"/></g>
+      <g id="cloudB"><ellipse cx="0" cy="0" rx="110" ry="26"/><ellipse cx="-20" cy="-22" rx="60" ry="34"/><ellipse cx="50" cy="-14" rx="50" ry="28"/></g>
+    </defs>
+    <rect width="1440" height="900" fill="url(#skyFill)"/>
+    <rect width="1440" height="900" fill="url(#skySun)"/>
+
+    <!-- far clouds: slow -->
+    <g class="cloud-layer far" fill="#ffffff" opacity=".7" filter="url(#cloudBlurFar)">
+      <g class="drift">
+        <use href="#cloudA" transform="translate(160 170) scale(1.2)"/>
+        <use href="#cloudB" transform="translate(620 120)"/>
+        <use href="#cloudA" transform="translate(1020 250)"/>
+        <use href="#cloudB" transform="translate(1320 160)"/>
+        <use href="#cloudA" transform="translate(1600 170) scale(1.2)"/>
+        <use href="#cloudB" transform="translate(2060 120)"/>
+        <use href="#cloudA" transform="translate(2460 250)"/>
+        <use href="#cloudB" transform="translate(2760 160)"/>
+      </g>
+    </g>
+
+    <!-- plane with contrail (flies right to left, slightly climbing) -->
+    <path id="flightPath" d="M1560 300 C 1100 210, 600 170, -160 90" fill="none" stroke="none"/>
+    <g class="plane" transform="scale(1)">
+      <g>
+        <rect x="0" y="-1.6" width="320" height="3.2" rx="1.6" fill="url(#trail)" transform="rotate(180) translate(-6 0)"/>
+        <path d="M14 0 Q14 -1.6 9 -1.8 L-12 -1.8 L-16 -6 L-18.5 -6 L-16.5 -1.8 L-17 -1.8 L-17 1.8 L-16.5 1.8 L-18.5 6 L-16 6 L-12 1.8 L9 1.8 Q14 1.6 14 0 Z M2 -1.8 L-6 -13 L-9.5 -13 L-4 -1.8 Z M2 1.8 L-6 13 L-9.5 13 L-4 1.8 Z" fill="#3a3a3c" fill-opacity=".7"/>
+        <animateTransform attributeName="transform" type="scale" values="1.35" dur="1s" fill="freeze" additive="sum"/><animateMotion dur="34s" repeatCount="indefinite" rotate="auto"><mpath href="#flightPath"/></animateMotion>
+      </g>
+    </g>
+
+    <!-- near clouds: faster, softer edge at the bottom of the sky -->
+    <g class="cloud-layer near" fill="#ffffff" opacity=".85" filter="url(#cloudBlur)">
+      <g class="drift">
+        <use href="#cloudA" transform="translate(80 520) scale(1.5)"/>
+        <use href="#cloudB" transform="translate(760 620) scale(1.4)"/>
+        <use href="#cloudA" transform="translate(1240 700)"/>
+        <use href="#cloudA" transform="translate(1520 520) scale(1.5)"/>
+        <use href="#cloudB" transform="translate(2200 620) scale(1.4)"/>
+        <use href="#cloudA" transform="translate(2680 700)"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<header class="top is-solid" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html" aria-label="Carry Light Co. home">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="8" width="18" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 8V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 15h18" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span>Carry Light Co.</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#fixes">Fixes</a>
+      <a href="index.html#shop">Shop all</a>
+      <a href="reviews.html" >Reviews</a>
+      <a href="index.html#questions">Questions</a>
+    </nav>
+    <a class="bag-btn" href="index.html#bag" aria-label="Open bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Bag</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">  <section class="section checklist">
+    <div class="wrap narrow">
+      <h1>The carry-on packing checklist</h1>
+      <p class="lede">For about a week away with one carry-on. Tick things off as you pack, or print it. Your ticks stay on this device.</p>
+      <button class="btn btn-quiet no-print cl-print" onclick="window.print()">Print this list</button>
+
+      <div class="cl-groups" id="cl">
+        <fieldset><legend>Clothes</legend>
+          <label><input type="checkbox"><span>4 shirts or tops (wash and re-wear)</span></label>
+          <label><input type="checkbox"><span>2 bottoms, wear the bulkiest one on the plane</span></label>
+          <label><input type="checkbox"><span>5 pairs of underwear and socks</span></label>
+          <label><input type="checkbox"><span>1 warm layer you can also use as a pillow</span></label>
+          <label><input type="checkbox"><span>Sleepwear</span></label>
+          <label><input type="checkbox"><span>1 extra pair of shoes at most, in a shoe bag</span></label>
+          <label><input type="checkbox"><span>Roll clothes into <a href="index.html#product/packing-cubes">packing cubes</a> by type</span></label>
+        </fieldset>
+        <fieldset><legend>Toiletries</legend>
+          <label><input type="checkbox"><span>Liquids in 3.4 oz (100 ml) or smaller containers, e.g. <a href="index.html#product/silicone-bottles">2 oz silicone bottles</a></span></label>
+          <label><input type="checkbox"><span>All liquids in one clear quart-size bag, packed on top</span></label>
+          <label><input type="checkbox"><span>Toothbrush, toothpaste, deodorant, razor</span></label>
+          <label><input type="checkbox"><span>Any medication in its original packaging, in your personal item</span></label>
+          <label><input type="checkbox"><span>A <a href="index.html#product/dopp-kit">hanging toiletry bag</a> if hotel counters are small</span></label>
+        </fieldset>
+        <fieldset><legend>Tech</legend>
+          <label><input type="checkbox"><span>Phone charger and cable</span></label>
+          <label><input type="checkbox"><span>Power bank, in your carry-on (not in a checked bag)</span></label>
+          <label><input type="checkbox"><span>Earbuds or headphones</span></label>
+          <label><input type="checkbox"><span>Plug adapter if you're leaving the US</span></label>
+          <label><input type="checkbox"><span>Cables kept together in a <a href="index.html#product/tech-pouch">tech pouch</a></span></label>
+        </fieldset>
+        <fieldset><legend>Documents and money</legend>
+          <label><input type="checkbox"><span>ID or passport, checked for expiry date</span></label>
+          <label><input type="checkbox"><span>Boarding pass on your phone, plus a screenshot</span></label>
+          <label><input type="checkbox"><span>Hotel or rental confirmation</span></label>
+          <label><input type="checkbox"><span>One card kept separate from your wallet</span></label>
+        </fieldset>
+        <fieldset><legend>On the road</legend>
+          <label><input type="checkbox"><span>Weigh your bag at home if you're checking one, e.g. with a <a href="index.html#product/luggage-scale">luggage scale</a></span></label>
+          <label><input type="checkbox"><span>A bag for worn clothes, like a <a href="index.html#product/laundry-bag">laundry bag</a></span></label>
+          <label><input type="checkbox"><span>A <a href="index.html#product/clothesline">travel clothesline</a> if you'll rinse clothes in the sink</span></label>
+          <label><input type="checkbox"><span>Empty water bottle to fill after security</span></label>
+          <label><input type="checkbox"><span>Snacks</span></label>
+        </fieldset>
+      </div>
+      <p class="fine-note">Security rules change, and the screening officer always has the final say. Check your airline's own bag limits before you fly.</p>
+
+      <div class="cl-signup no-print">
+        <h2>Get packing tips by email</h2>
+        <p>Occasional emails with packing tips and new gear. No discount codes, no daily emails, and you can unsubscribe any time.</p>
+        <form class="cl-form" method="post" action="https://5mruzp-s7.myshopify.com/contact#contact_form" target="_blank" accept-charset="UTF-8" id="clForm">
+          <input type="hidden" name="form_type" value="customer">
+          <input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="contact[tags]" value="newsletter,checklist">
+          <label for="clEmail">Email</label>
+          <div class="cl-row">
+            <input id="clEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="you@example.com">
+            <button class="btn btn-primary" type="submit">Sign up</button>
+          </div>
+          <p class="note">Opens a confirmation page from our Shopify checkout in a new tab.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="logo" href="index.html"><span>Carry Light Co.</span></a>
+      <p>Travel gear that fixes the annoying parts of every trip.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#fixes">Fixes</a>
+      <a href="index.html#shop">Shop all</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="checklist.html" aria-current="page">Packing checklist</a>
+      <a href="index.html#questions">Questions</a>
+    </nav>
+    <p class="fine">&copy; <span id="year"></span> Carry Light Co. Prices in USD.</p>
+  </div>
+</footer>
+<style>
+  .checklist h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -0.035em; margin: 0 0 12px; }
+  .checklist .lede { color: var(--slate); font-size: 18px; margin: 0 0 20px; }
+  .cl-groups { display: grid; gap: 18px; margin: 28px 0 12px; }
+  .cl-groups fieldset { border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 16px 20px 18px; margin: 0; background: var(--paper); display: grid; gap: 10px; }
+  .cl-groups legend { font-weight: 800; font-size: 18px; padding: 0 6px; }
+  .cl-groups label { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 16px; cursor: pointer; }
+  .cl-groups input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); }
+  .cl-groups input:checked + * , .cl-groups label:has(input:checked) { color: var(--slate); }
+  .cl-groups a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+  .cl-print { min-height: 44px; padding: 0 20px; border-radius: 999px; }
+  .fine-note { font-size: 13.5px; color: var(--slate); }
+  .cl-signup { margin-top: 40px; padding: 24px; border-radius: var(--r-md); background: var(--fog); display: grid; gap: 10px; }
+  .cl-signup h2 { margin: 0; font-size: 24px; font-weight: 800; }
+  .cl-signup p { margin: 0; color: var(--slate); }
+  .cl-form { display: grid; gap: 8px; }
+  .cl-form label { font-weight: 600; font-size: 14px; }
+  .cl-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cl-row input { flex: 1 1 220px; min-height: 48px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line); font: inherit; }
+  .cl-done { color: var(--tag-ink); font-weight: 600; }
+  @media print { .no-print, .top, .foot, .sky { display: none !important; } .cl-groups fieldset { break-inside: avoid; } }
+</style>
+<script src="shop-config.js?v=20261209a"></script>
+<script>
+(() => {
+  const KEY = "clc-checklist-v1";
+  const boxes = [...document.querySelectorAll("#cl input[type=checkbox]")];
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  boxes.forEach((b, i) => { b.checked = !!saved[i]; b.addEventListener("change", () => { try { localStorage.setItem(KEY, JSON.stringify(boxes.map(x => x.checked))); } catch {} }); });
+  const f = document.getElementById("clForm");
+  f.addEventListener("submit", () => {
+    window.track && window.track("Lead", { content_name: "packing-checklist" });
+    setTimeout(() => { f.insertAdjacentHTML("beforeend", '<p class="cl-done" role="status">Thanks. Finish signing up in the tab that just opened.</p>'); }, 50);
+  });
+  const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+  try { const n = (JSON.parse(localStorage.getItem("clc-bag-v1")) || []).reduce((s, l) => s + l.qty, 0); const c = document.getElementById("bagCount"); c.textContent = n; c.classList.toggle("has", n > 0); } catch {}
+})();
+</script>
+</body>
+</html>

@@ -143,5 +143,11 @@ window.STORE_DATA = {
     "cup-holder": "add-a-bag-strap",
     "add-a-bag-strap": "cup-holder",
     "clothesline": "laundry-bag"
+  },
+  "freeShippingAt": 35,
+  "trips": {
+    "carry-on": ["packing-cubes", "silicone-bottles", "luggage-scale", "laundry-bag", "tech-pouch"],
+    "hotel": ["door-lock", "dopp-kit", "clothesline", "laundry-bag", "tech-pouch"],
+    "airport": ["cup-holder", "add-a-bag-strap", "luggage-scale", "silicone-bottles"]
   }
 };

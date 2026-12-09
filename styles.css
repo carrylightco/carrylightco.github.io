@@ -771,3 +771,36 @@ dialog[open]::backdrop { opacity: 1; }
   .picker-stage { position: static; }
   .ps-media { margin: 12px 12px 0; }
 }
+
+/* ---------- Free-shipping progress (bag) ---------- */
+.ship-bar { display: grid; gap: 8px; font-size: 14.5px; }
+.ship-bar p { margin: 0; }
+.ship-track { height: 8px; border-radius: 999px; background: var(--fog); overflow: hidden; }
+.ship-track span { display: block; height: 100%; border-radius: inherit; background: var(--ink); transition: width .4s var(--ease); }
+.ship-bar.is-done .ship-track span { background: var(--tag-ink); }
+.ship-bar.is-done p { color: var(--tag-ink); font-weight: 600; }
+
+/* ---------- Product video + trust + related ---------- */
+.pdp-video { margin: 0; width: 100%; display: grid; gap: 6px; justify-items: center; }
+.pdp-video video { width: auto; max-width: 100%; max-height: 520px; aspect-ratio: 9 / 16; border-radius: var(--r-photo, 14px); background: #000; object-fit: cover; }
+.pdp-video figcaption { font-size: 12.5px; color: var(--slate); text-align: center; }
+.thumbs button { position: relative; }
+.thumbs .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.thumbs .play::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%23fff'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.thumbs [data-video] img { object-fit: cover; }
+.pdp-trust { margin: 0; padding: 14px 16px !important; border-radius: var(--r-sm); background: var(--fog); display: grid; gap: 6px !important; list-style: none; }
+.pdp-trust li { display: block !important; font-size: 14px !important; color: var(--slate); padding-left: 18px; position: relative; }
+.pdp-trust li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--tag-ink); }
+.pdp-trust a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.pdp-more { display: grid; gap: 10px; }
+.more-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.more-card { display: grid; gap: 4px; padding: 8px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--paper); text-align: left; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.more-card:hover { border-color: var(--ink); }
+.more-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #f5f6f8; }
+.more-card .price { color: var(--slate); font-weight: 500; }
+@media (max-width: 640px) { .pdp-video video { max-height: 36vh; } .pdp-video figcaption { font-size: 11.5px; } }
+
+/* ---------- Packing checklist band ---------- */
+.checklist-band .wrap { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.checklist-band h2 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; max-width: 22ch; }
+.checklist-band p { color: var(--slate); max-width: 52ch; }
