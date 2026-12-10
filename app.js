@@ -312,6 +312,8 @@
     if (!t) return;
     if (t.dataset.add) {
       add(t.dataset.add);
+      // Show the bag straight away so the shopper sees the item and the checkout button.
+      if (!drawer.open) drawer.showModal();
       if (t.classList.contains("board-add") || t.classList.contains("add-sm")) {
         const label = t.textContent;
         t.classList.add("added"); t.textContent = "Added";
